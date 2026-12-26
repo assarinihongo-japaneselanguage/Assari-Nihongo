@@ -1,0 +1,103 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Assari Nihongo – Belajar Kana</title>
+<meta name="claude:search" content="Belajar hiragana dan katakana dalam bahasa Indonesia: jiplak huruf, kosakata dasar, kuis tebak huruf, dan menyusun kalimat bahasa Jepang.">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#5c1220;--card:#f6ecd8;--ink:#f6ecd8;--dark:#5c1220;--ac:#f3d9a4;--ln:#c9a97a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:16px;text-align:center}
+h1{font-size:1.3rem;color:var(--ac)}
+button{font:inherit;color:var(--dark);background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;margin:3px;cursor:pointer}
+button.on{background:#8e2435;border-color:var(--ac);color:var(--card);font-weight:bold}
+.g{display:grid;grid-template-columns:repeat(5,1fr)}
+.j{font-family:'Klee One',serif}
+.g button{font-size:1.6rem;padding:8px 0}
+.card{color:var(--dark);background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px;margin:12px 0}
+canvas{border:2px dashed var(--ln);border-radius:12px;touch-action:none;max-width:100%}
+.big{font-size:5rem;margin:8px}
+</style></head><body><main>
+<h1>Assari Nihongo 🌸</h1>
+<nav id="nav"></nav><div id="app"></div>
+</main><script>
+const rom="a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n".split(" ");
+const K={Hiragana:[..."あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん"],Katakana:[..."アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン"]};
+const S={Hiragana:"3222332132312314211242212314133232322122 1".replace(" ",""),Katakana:""};
+S.Hiragana="32223 34132 31231 42112 42221 31413 32332 32 21 23 1".replace(/ /g,"");
+S.Katakana="22333 23232 32222 33332 22241 22114 23223 22 3 22213 2".replace(/ /g,"");
+S.Hiragana=[3,2,2,2,3,3,4,1,3,2,3,1,2,3,1,4,2,1,1,2,4,3,2,2,1,3,1,4,1,4,3,2,3,2,3,3,2,2,2,2,1,2,1,2,3,1];
+S.Katakana=[2,2,3,3,3,2,3,2,3,2,3,3,2,2,2,3,3,3,3,2,2,2,2,4,1,2,2,1,1,4,2,3,2,2,3,2,2,3,2,2,2,1,3,2,3,2];
+const V={Hiragana:"あさ,pagi|いぬ,anjing|うみ,laut|えき,stasiun|おかね,uang|かさ,payung|きって,perangko|くつ,sepatu|けさ,tadi pagi|こども,anak|さかな,ikan|しお,garam|すし,sushi|せんせい,guru|そら,langit|たまご,telur|ちず,peta|つくえ,meja|てがみ,surat|とけい,jam|なつ,musim panas|にく,daging|ぬの,kain|ねこ,kucing|のみもの,minuman|はな,bunga|ひと,orang|ふね,kapal|へや,kamar|ほん,buku|まど,jendela|みず,air|むら,desa|めがね,kacamata|もり,hutan|やま,gunung|ゆき,salju|よる,malam|らいねん,tahun depan|りんご,apel|るす,tidak di rumah|れいぞうこ,kulkas|ろく,enam|わたし,saya|ほんをよむ,membaca buku|ほん,buku",Katakana:"アパート,apartemen|インドネシア,Indonesia|ウール,wol|エアコン,AC|オレンジ,jeruk|カメラ,kamera|キロ,kilo|クラス,kelas|ケーキ,kue|コーヒー,kopi|サラダ,salad|シャツ,kemeja|スプーン,sendok|セーター,sweter|ソファ,sofa|タクシー,taksi|チケット,tiket|ツアー,tur|テレビ,televisi|トイレ,toilet|ナイフ,pisau|ニュース,berita|カヌー,kano|ネクタイ,dasi|ノート,buku catatan|ハンカチ,saputangan|ヒーター,pemanas|フォーク,garpu|ヘリコプター,helikopter|ホテル,hotel|マッチ,korek api|ミルク,susu|ゲーム,permainan|メートル,meter|モデル,model|タイヤ,ban|ユニホーム,seragam|ヨット,kapal layar|ラジオ,radio|リボン,pita|ルール,aturan|レストラン,restoran|ロビー,lobi|ワイシャツ,kemeja putih|ヲ (jarang dipakai),partikel o ditulis を|パン,roti"};
+const Q=[["わたしは がくせい です","Saya pelajar"],["これは ほん です","Ini buku"],["わたしは すしを たべます","Saya makan sushi"],["まいあさ コーヒーを のみます","Setiap pagi saya minum kopi"],["きのう えいがを みました","Kemarin saya menonton film"],["ねこは いすの したに います","Kucing ada di bawah kursi"],["せんせい、おはよう ございます","Selamat pagi, Sensei"]];
+let tab="Pengantar",sc="Hiragana",sel=0,score=0,total=0;
+const $=id=>document.getElementById(id),mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+function btn(p,t,f,c){const b=document.createElement("button");b.textContent=t;b.className=c||"";b.onclick=f;p.append(b);return b}
+function render(){
+ nav.innerHTML="";app.innerHTML="";
+ ["Pengantar","Huruf","Latihan","Kuis","Rangkai"].forEach(t=>btn(nav,t,()=>{tab=t;render()},t==tab?"on":""));
+ if(tab=="Huruf"||tab=="Kuis"){const d=document.createElement("div");app.append(d);Object.keys(K).forEach(s=>btn(d,s,()=>{sc=s;render()},s==sc?"on":""))}
+ ({Pengantar:()=>{pengantar();lanjutan()},Huruf:huruf,Latihan:latihan,Kuis:kuis,Rangkai:rangkai})[tab]()
+}
+function add(h){const d=document.createElement("div");d.className="card";d.innerHTML=h;app.append(d);return d}
+function pengantar(){
+ add(`<h2>Macam-macam huruf Jepang</h2><p>Bahasa Jepang memakai tiga jenis huruf utama, ditambah romaji.</p>`);
+ add(`<h3>Hiragana <span class="j">ひらがな</span></h3><p>Huruf dasar dengan bentuk melengkung. Dipakai untuk kata asli Jepang, partikel, dan akhiran kata. Dipelajari paling awal. Contoh: <span class="j">ねこ</span> (neko, kucing).</p>`);
+ add(`<h3>Katakana <span class="j">カタカナ</span></h3><p>Bentuknya lebih tegas dan bersudut. Dipakai untuk kata serapan, nama asing, dan penekanan. Contoh: <span class="j">インドネシア</span> (Indonesia).</p>`);
+ add(`<h3>Kanji <span class="j">漢字</span></h3><p>Huruf dari Tiongkok yang membawa arti, dan bisa punya lebih dari satu cara baca. Contoh: <span class="j">山</span> (yama, gunung).</p>`);
+ add(`<h3>Romaji</h3><p>Huruf Latin untuk menuliskan bunyi bahasa Jepang. Berguna di awal, tetapi sebaiknya tidak terus diandalkan.</p>`);
+ add(`<h3>Contoh dalam satu kalimat</h3><p class="j">私はコーヒーを飲みます</p><p>Watashi wa koohii o nomimasu (Saya minum kopi).<br>Kanji: 私, 飲 · Katakana: コーヒー · Hiragana: は, を, みます</p>`);
+}
+function lanjutan(){
+ const b=(t,h)=>add(`<h3>${t}</h3>${h}`),j=s=>`<p class="j" style="font-size:1.2rem;line-height:1.9">${s}</p>`;
+ b('Tenten (゛) / Dakuten','<p>Dua titik yang mengubah bunyi: K→G, S→Z, T→D, H→B.</p>'+j('がぎぐげご ga gi gu ge go<br>ざじずぜぞ za ji zu ze zo<br>だぢづでど da ji zu de do<br>ばびぶべぼ ba bi bu be bo<br>ガギグゲゴ・ザジズゼゾ<br>ダヂヅデド・バビブベボ'));
+ b('Maru (゜) / Handakuten','<p>Lingkaran kecil yang mengubah H menjadi P.</p>'+j('ぱぴぷぺぽ・パピプペポ<br>pa pi pu pe po'));
+ b('Gabungan (Yōon)','<p>Huruf berakhiran i ditambah や, ゆ, よ kecil, dibaca satu ketukan.</p>'+j('きゃ きゅ きょ kya kyu kyo<br>しゃ しゅ しょ sha shu sho<br>ちゃ ちゅ ちょ cha chu cho<br>にゃ にゅ にょ nya nyu nyo<br>ひゃ ひゅ ひょ hya hyu hyo<br>みゃ みゅ みょ mya myu myo<br>りゃ りゅ りょ rya ryu ryo<br>ぎゃ ぎゅ ぎょ gya gyu gyo<br>じゃ じゅ じょ ja ju jo<br>びゃ びゅ びょ bya byu byo<br>ぴゃ ぴゅ ぴょ pya pyu pyo')+'<p>Katakana memakai pola yang sama: キャ, シュ, チョ.</p>');
+ b('Konsonan ganda (っ / ッ kecil)','<p>Menggandakan konsonan sesudahnya, dengan jeda satu ketukan.</p>'+j('きって kitte (perangko)<br>がっこう gakkou (sekolah)<br>ざっし zasshi (majalah)<br>コップ koppu (gelas)'));
+ b('Vokal panjang','<p>Hiragana: a+あ, i+い, u+う, e+い atau え, o+う atau お.</p>'+j('おかあさん okaasan (ibu)<br>おにいさん oniisan (kakak laki-laki)<br>くうき kuuki (udara)<br>せんせい sensei (guru)<br>おねえさん oneesan (kakak perempuan)<br>とうきょう toukyou (Tokyo)<br>おおきい ookii (besar)')+'<p>Katakana memakai garis ー:</p>'+j('コーヒー koohii (kopi)'));
+ b('Panjang pendek mengubah arti',j('おばさん bibi ↔ おばあさん nenek<br>ゆき salju ↔ ゆうき keberanian<br>きて datanglah ↔ きって perangko'));
+ b('Partikel dengan bacaan khusus',j('は dibaca wa<br>へ dibaca e<br>を dibaca o'));
+ b('Katakana tambahan untuk kata asing',j('ファ fa・フィ fi・フェ fe・フォ fo<br>ティ ti・ディ di・チェ che<br>シェ she・ジェ je・ウィ wi'));
+}
+const P=s=>s.split("|").map(x=>x.split(","));
+const W=P("がっこう,gakkou,sekolah|でんわ,denwa,telepon|ぎんこう,ginkou,bank|しゃしん,shashin,foto|きょう,kyou,hari ini|ざっし,zasshi,majalah|おちゃ,ocha,teh|びょういん,byouin,rumah sakit|えんぴつ,enpitsu,pensil|りょこう,ryokou,perjalanan|パン,pan,roti|ジュース,juusu,jus|シャワー,shawaa,pancuran|ベッド,beddo,tempat tidur|きって,kitte,perangko|おかあさん,okaasan,ibu");
+const L=P("が,ga|じ,ji|で,de|ば,ba|ぱ,pa|ぷ,pu|きゃ,kya|しゅ,shu|ちょ,cho|りょ,ryo|じゃ,ja|ぎゅ,gyu|ガ,ga|ピ,pi|シャ,sha|チュ,chu");
+let mode="Baca",qm="Tenten & gabungan",n=0;
+const rnd=a=>a[Math.random()*a.length|0];
+function menu(list,cur,f){const d=document.createElement("div");app.append(d);list.forEach(m=>btn(d,m,()=>{f(m);render()},m==cur?"on":""))}
+function latihan(){
+ menu(["Baca","Tulis","Kuis kata"],mode,m=>mode=m);
+ if(mode=="Baca"){const [w,r,m]=W[n],c=add(`<p>Baca dengan suara keras (${n+1}/${W.length})</p><div class="j" style="font-size:3rem">${w}</div><p></p>`),p=c.lastChild;btn(c,"Lihat jawaban",()=>p.textContent=r+" = "+m);btn(c,"Berikutnya",()=>{n=(n+1)%W.length;render()})}
+ else if(mode=="Tulis"){const [k,r]=rnd(L),c=add(`<p>Tulis huruf untuk bunyi <b>${r}</b> (${k.charCodeAt(0)<12448?"hiragana":"katakana"})</p><canvas width="260" height="200"></canvas><div class="j" style="font-size:3rem;min-height:4rem"></div>`),v=c.querySelector("canvas"),x=v.getContext("2d"),a=c.querySelector("div");let d=false;
+ const at=e=>{const b=v.getBoundingClientRect();return[(e.clientX-b.left)*260/b.width,(e.clientY-b.top)*200/b.height]};
+ v.onpointerdown=e=>{d=true;v.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...at(e))};v.onpointermove=e=>{if(!d)return;x.lineTo(...at(e));x.strokeStyle=getComputedStyle(v).color;x.lineWidth=8;x.lineCap="round";x.stroke()};v.onpointerup=v.onpointercancel=()=>d=false;
+ btn(c,"Hapus",()=>x.clearRect(0,0,260,200));btn(c,"Cek jawaban",()=>a.textContent=k);btn(c,"Soal baru",render)}
+ else{menu(["Tenten & gabungan","Arti kata"],qm,m=>qm=m);const set=qm=="Arti kata"?W.map(e=>[e[0],e[2]]):L,[k,ok]=rnd(set),c=add(`<p>Skor ${score}/${total}</p><div class="j" style="font-size:3rem">${k}</div>`),o=document.createElement("div"),p=document.createElement("p");c.append(o,p);let done=false;
+ const others=mix([...new Set(set.map(e=>e[1]))].filter(v=>v!=ok)).slice(0,3);mix([ok,...others]).forEach(v=>btn(o,v,()=>{if(done)return;done=true;total++;if(v==ok)score++;p.textContent=v==ok?"せいかい！Benar 🎉":"Salah, jawabannya "+ok;btn(c,"Lanjut",render)}))}
+}
+function huruf(){
+ const [w,m]=V[sc].split("|")[sel].split(",");
+ const c=add(`<div class="big j">${K[sc][sel]}</div><b>${rom[sel]}</b> · ${S[sc][sel]} goresan<p><span class="j">${w}</span> = ${m}</p><p>Jiplak dengan jari:</p><canvas width="260" height="260"></canvas><br>`);
+ const v=c.querySelector("canvas"),x=v.getContext("2d");let down=false,guide=true;
+ const clear=()=>{x.clearRect(0,0,260,260);if(guide){x.globalAlpha=.2;x.fillStyle=getComputedStyle(v).color;x.font="200px 'Klee One',serif";x.textAlign="center";x.textBaseline="middle";x.fillText(K[sc][sel],130,138);x.globalAlpha=1}};
+ const pos=e=>{const r=v.getBoundingClientRect();return[(e.clientX-r.left)*260/r.width,(e.clientY-r.top)*260/r.height]};
+ v.onpointerdown=e=>{down=true;v.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...pos(e))};
+ v.onpointermove=e=>{if(!down)return;x.lineTo(...pos(e));x.strokeStyle=getComputedStyle(v).color;x.lineWidth=9;x.lineCap=x.lineJoin="round";x.stroke()};
+ v.onpointerup=v.onpointercancel=()=>down=false;
+ btn(c,"Hapus",clear);btn(c,"Tulis tanpa contoh",()=>{guide=!guide;clear()});
+ clear();document.fonts.load("200px 'Klee One'",K[sc][sel]).then(clear,()=>{});
+ const g=document.createElement("div");g.className="g j";app.append(g);
+ K[sc].forEach((k,i)=>{const b=btn(g,k,()=>{sel=i;render();scrollTo(0,0)},i==sel?"on":"");if(i==36||i==37)b.style.gridColumn=i==36?"3":"5";if(i==35)b.style.gridColumn="1";if(i==43)b.style.gridColumn="1"});
+}
+function kuis(){
+ const i=Math.random()*46|0;
+ const c=add(`<p>Huruf apa ini? Skor ${score}/${total}</p><div class="big j">${K[sc][i]}</div>`),o=document.createElement("div"),p=document.createElement("p");c.append(o,p);let done=false;
+ mix([i,...mix([...Array(46).keys()].filter(n=>n!=i)).slice(0,3)]).forEach(n=>btn(o,rom[n],()=>{if(done)return;done=true;total++;if(n==i)score++;p.textContent=n==i?"せいかい！Benar 🎉":"Salah, jawabannya "+rom[i];btn(c,"Lanjut",render)}));
+}
+let q=0;
+function rangkai(){
+ const [j,t]=Q[q],parts=j.split(" ");
+ const c=add(`<p>Susun kalimat: <b>${t}</b></p>`),out=document.createElement("p"),pool=document.createElement("div"),msg=document.createElement("p");out.className="j";out.style.fontSize="1.4rem";c.append(out,pool,msg);let ans=[];
+ mix(parts).forEach(w=>{const b=btn(pool,w,()=>{b.disabled=true;b.style.opacity=.3;ans.push(w);out.textContent=ans.join(" ");if(ans.length==parts.length)msg.textContent=ans.join(" ")==j?"せいかい！Benar 🎉":"Belum tepat, coba ulangi."},"j")});
+ btn(c,"Ulangi",render);btn(c,"Kalimat berikutnya",()=>{q=(q+1)%Q.length;render()});
+}
+const nav=$("nav"),app=$("app");render();
+</script></body></html>
